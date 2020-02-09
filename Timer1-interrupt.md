@@ -19,8 +19,12 @@ add in main
 ```
 
 Updatefrequency = TIM clk/((PSC+1)*(ARR+1))
+
 T = (1/APB_TIM_CLK in MHz) * (PRESCALER_Value + 1) * (PERIOD_Value + 1)
+
+
 T=(359+1)*(1+1)/72000000=10e-6 =10us
+
 ```
       |-------|      |
 A5----| 10us  |------|
