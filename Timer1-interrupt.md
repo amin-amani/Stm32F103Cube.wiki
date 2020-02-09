@@ -1,9 +1,27 @@
 1-Enable timer internal clock
 ![https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-1.PNG](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-1.PNG)
-2-Set prescaler
+2-Set prescaler change period to 1 i forget
 ![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-2.PNG)
 3-Enable Update Interrupt
 ![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-3.PNG)
+
+
 ```
-__HAL_TIM_ENABLE_IT(&htim1,TIM_IT_UPDATE);
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim1)
+{
+// HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+IOTOGGLE;
+}
 ```
+add in main
+```
+  HAL_TIM_Base_Start_IT(&htim1);
+```
+
+Updatefrequency = TIM clk/((PSC+1)*(ARR+1))
+72000000/(720+1)*(0+1)
+
+T = (1/APB_TIM_CLK in MHz) * (PRESCALER_Value + 1) * (PERIOD_Value + 1)
+T=(1/72000000)*(720+1)*(0+1)
+
+
