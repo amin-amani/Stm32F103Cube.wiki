@@ -1,6 +1,6 @@
 1-Enable timer internal clock
 ![https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-1.PNG](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-1.PNG)
-2-Set prescaler change period to 1 i forget
+2-attention !! Set prescaler **greater than 1**
 ![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-2.PNG)
 3-Enable Update Interrupt
 ![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/Timer1_Interrupt-3.PNG)
