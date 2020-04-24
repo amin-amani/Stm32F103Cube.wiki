@@ -17,8 +17,9 @@ add in main
 ```
   HAL_TIM_Base_Start_IT(&htim1);
 ```
+clock no div => clock div=1
 
-Updatefrequency = TIM clk/((PSC+1)*(ARR+1))
+Updatefrequency = TIM clk/((PSC+1)*(ARR+1) * clock div)
 
 T = (1/APB_TIM_CLK in MHz) * (PRESCALER_Value + 1) * (PERIOD_Value + 1) * clock div
 
