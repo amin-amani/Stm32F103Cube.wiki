@@ -1,8 +1,11 @@
-do settings inside stm32 cube IDE as below:
+
+### do settings inside stm32 cube IDE as below:
 
 ![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/canconfig.PNG)
 
-in order to setting up a filter message change MX_CAN_Init function between `/* USER CODE END CAN_Init 2 */` tags:
+### before setting up the filter message you can not receive any message
+
+### in order to setting up a filter message change MX_CAN_Init function between `/* USER CODE END CAN_Init 2 */` tags:
 
 ```
 static void MX_CAN_Init(void)
@@ -32,27 +35,31 @@ static void MX_CAN_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN_Init 2 */
-  CAN_FilterTypeDef sFilterConfig; //declare CAN filter structure
-  sFilterConfig.FilterFIFOAssignment=CAN_FILTER_FIFO0; //set fifo assignment
-  sFilterConfig.FilterIdHigh=0x245<<5; //the ID that the filter looks for (switch this for the other microcontroller)
-  sFilterConfig.FilterIdLow=0;
-  sFilterConfig.FilterMaskIdHigh=0;
-  sFilterConfig.FilterMaskIdLow=0;
-  sFilterConfig.FilterScale=CAN_FILTERSCALE_32BIT; //set filter scale
-  sFilterConfig.FilterActivation=ENABLE;
+  CAN_FilterTypeDef canfil; //declare CAN filter structure
+  canfil.FilterBank = 0;
+  canfil.FilterMode = CAN_FILTERMODE_IDMASK;
+  canfil.FilterFIFOAssignment = CAN_RX_FIFO0;
+  canfil.FilterIdHigh = 0;
+  canfil.FilterIdLow = 0;
+  canfil.FilterMaskIdHigh = 0;
+  canfil.FilterMaskIdLow = 0;
+  canfil.FilterScale = CAN_FILTERSCALE_32BIT;
+  canfil.FilterActivation = ENABLE;
+  canfil.SlaveStartFilterBank = 14;
 
-  	HAL_CAN_ConfigFilter(&hcan, &sFilterConfig); //configure CAN filter
+  	HAL_CAN_ConfigFilter(&hcan, &canfil); //configure CAN filter
   /* USER CODE END CAN_Init 2 */
 
 }
 ```
 
-you do not need to config GPIO pins just put this function before while to start CAN interface
+### you do not need to config GPIO pins just put this function before while to start CAN interface
+
 ```
   /* USER CODE BEGIN WHILE */
   if (HAL_CAN_Start(&hcan) != HAL_OK)
 ```
-after that you cand send data as below
+### after that, you can send data below with send function 
 
 ```
 void CanSend()
@@ -78,4 +85,22 @@ void CanSend()
 		  printf("can send error\n");
 	  }
 }
+```
+### add this function to read can messages 
+
+```
+/* USER CODE BEGIN 0 */
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+	uint8_t               RxData[8];
+	CAN_RxHeaderTypeDef   RxHeader;
+	HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData);
+
+}
+```
+
+### to register the callback function add this before the main function
+
+```
+ HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
 ```
