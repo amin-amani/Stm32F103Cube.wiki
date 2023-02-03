@@ -1,5 +1,7 @@
 do settings inside stm32 cube IDE as below:
 
+![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/canconfig.PNG)
+
 in order to setting up a filter message change MX_CAN_Init function between `/* USER CODE END CAN_Init 2 */` tags:
 
 ```
