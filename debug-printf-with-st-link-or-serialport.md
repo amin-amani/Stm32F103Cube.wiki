@@ -25,3 +25,7 @@ use prinf function like this:
 	  HAL_Delay(1000);
   }
 ```
+
+do debug settings as below:
+
+![](https://github.com/amin-amani/Stm32F103Cube/blob/master/doc/debugconf.PNG)
