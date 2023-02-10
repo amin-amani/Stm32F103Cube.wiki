@@ -41,6 +41,10 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
 
 }
 ```
+you can set enable continues conversion mode and use circular DMA mode in that case you can't get any call back from HAL_ADC_ConvCpltCallback but 
+
+HAL_ADC_ConvHalfCpltCallback works although you don't need it anymore. any time you want ADC values they exist in your ADCResult.
+
 useful links:
 
 https://www.youtube.com/watch?v=vhBeq1vGHbM
